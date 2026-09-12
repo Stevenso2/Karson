@@ -1,9 +1,13 @@
-[gd_scene load_steps=36 format=4 uid="uid://4r8al3ot2h5v"]
+[gd_scene format=4 uid="uid://4r8al3ot2h5v"]
 
 [ext_resource type="Script" uid="uid://coxis1sim8qyc" path="res://scrips/player.gd" id="1_enlmb"]
 [ext_resource type="PackedScene" uid="uid://d0nli7fikwkrr" path="res://assets/hud.tscn" id="2_2tde0"]
 [ext_resource type="PackedScene" uid="uid://yin8d5biltck" path="res://assets/grapple.tscn" id="3_rug40"]
 [ext_resource type="PackedScene" uid="uid://erooj15k8tku" path="res://assets/shotgun.tscn" id="4_rug40"]
+[ext_resource type="Script" uid="uid://sdnqcd88lbga" path="res://addons/virtual_joystick_DX/vjdx_core_script.gd" id="5_mxi64"]
+[ext_resource type="Texture2D" uid="uid://kn0wxdnf2dih" path="res://assets/pictures/interact_temp.png" id="6_nsdob"]
+[ext_resource type="Texture2D" uid="uid://botr0ci7necg6" path="res://assets/pictures/Scroll_D_Temp.png" id="6_uovkd"]
+[ext_resource type="Texture2D" uid="uid://b3fbnw2ds0jhk" path="res://assets/pictures/Slide_Temp.png" id="7_jeibo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_irju7"]
 radius = 0.3
@@ -1549,7 +1553,10 @@ _data = {
 &"slide": SubResource("Animation_cn88q")
 }
 
-[node name="Player" type="CharacterBody3D" groups=["PObj", "Player", "Respawnable"]]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mxi64"]
+load_path = "res://.godot/imported/Jump_Button_TEMP.png-63d780cd14626aaf1fd273d3b1c54e82.ctex"
+
+[node name="Player" type="CharacterBody3D" unique_id=1699157216 groups=["PObj", "Player", "Respawnable"]]
 disable_mode = 1
 collision_mask = 131
 collision_priority = 0.1
@@ -1557,33 +1564,33 @@ axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_enlmb")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1380848471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_irju7")
 
-[node name="Sliding_Collision" type="CollisionShape3D" parent="."]
+[node name="Sliding_Collision" type="CollisionShape3D" parent="." unique_id=2062448410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, 0.445003, -0.061)
 shape = SubResource("CapsuleShape3D_rug40")
 disabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1956933768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.69, -0.19)
 current = true
 
-[node name="Shotgun_View" parent="Camera3D" instance=ExtResource("4_rug40")]
-transform = Transform3D(0.457538, 0.0841272, 0.885202, 0.0371913, 0.992833, -0.113579, -0.888412, 0.0848887, 0.45113, 0.04, -0.12, -0.058)
+[node name="Shotgun_View" parent="Camera3D" unique_id=2147387421 instance=ExtResource("4_rug40")]
+transform = Transform3D(0.45753825, 0.084127165, 0.8852015, 0.037191316, 0.992833, -0.1135794, -0.8884118, 0.08488875, 0.45113018, 0.04, -0.12, -0.058)
 visible = false
 ShouldColide = false
 
-[node name="Grapple_View" parent="Camera3D" instance=ExtResource("3_rug40")]
+[node name="Grapple_View" parent="Camera3D" unique_id=285212988 instance=ExtResource("3_rug40")]
 visible = false
 ShouldColide = false
 
-[node name="Grapple Muzzle" type="Marker3D" parent="Camera3D/Grapple_View"]
+[node name="Grapple Muzzle" type="Marker3D" parent="Camera3D/Grapple_View" unique_id=245652330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.174678)
 gizmo_extents = 0.06
 
-[node name="GrappleRay" type="RayCast3D" parent="Camera3D"]
+[node name="GrappleRay" type="RayCast3D" parent="Camera3D" unique_id=35463598]
 target_position = Vector3(0, 0, -40)
 collision_mask = 64
 hit_from_inside = true
@@ -1591,7 +1598,7 @@ collide_with_areas = true
 debug_shape_custom_color = Color(0.723534, 0.0189381, 4.81307e-07, 1)
 debug_shape_thickness = 5
 
-[node name="ShotgunRay" type="RayCast3D" parent="Camera3D"]
+[node name="ShotgunRay" type="RayCast3D" parent="Camera3D" unique_id=1007904765]
 visible = false
 target_position = Vector3(0, 0, -6)
 collision_mask = 64
@@ -1600,32 +1607,28 @@ collide_with_areas = true
 debug_shape_custom_color = Color(0, 0.0196078, 0.72549, 1)
 debug_shape_thickness = 5
 
-[node name="SGAnimPlayer" type="AnimationPlayer" parent="Camera3D"]
-libraries = {
-&"": SubResource("AnimationLibrary_yceh7")
-}
+[node name="SGAnimPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=464158309]
+libraries/ = SubResource("AnimationLibrary_yceh7")
 
-[node name="GGAnimPlayer" type="AnimationPlayer" parent="Camera3D"]
-libraries = {
-&"": SubResource("AnimationLibrary_cn88q")
-}
+[node name="GGAnimPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=1396573336]
+libraries/ = SubResource("AnimationLibrary_cn88q")
 
-[node name="ReadySateTimer" type="Timer" parent="Camera3D"]
+[node name="ReadySateTimer" type="Timer" parent="Camera3D" unique_id=1965837625]
 one_shot = true
 
-[node name="Grapple Rope" type="MeshInstance3D" parent="Camera3D"]
+[node name="Grapple Rope" type="MeshInstance3D" parent="Camera3D" unique_id=1012787553]
 transform = Transform3D(0.025, 0, 0, 0, 1, 0, 0, 0, 0.025, 0.120802, 1.59976, -0.915121)
 visible = false
 mesh = SubResource("CylinderMesh_rug40")
 
-[node name="pOBJ Pickup" type="Node3D" parent="Camera3D"]
+[node name="pOBJ Pickup" type="Node3D" parent="Camera3D" unique_id=1185179477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.17769)
 
-[node name="Hud" parent="." instance=ExtResource("2_2tde0")]
+[node name="Hud" parent="." unique_id=1056479298 instance=ExtResource("2_2tde0")]
 offset_right = -1152.0
 offset_bottom = -648.0
 
-[node name="Karlson" type="Skeleton3D" parent="."]
+[node name="Karlson" type="Skeleton3D" parent="." unique_id=927354619]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.93733, 0)
 motion_scale = 0.0036832
@@ -1641,7 +1644,7 @@ bones/1/parent = 0
 bones/1/rest = Transform3D(2.13547, 0, 0, 0, -7.63705e-07, 2.13547, 0, -2.13547, -7.63705e-07, 0, 0.227309, 3.56017e-08)
 bones/1/enabled = true
 bones/1/position = Vector3(0, 0.227309, 3.56017e-08)
-bones/1/rotation = Quaternion(-0.707107, 0, 0, 0.707107)
+bones/1/rotation = Quaternion(-0.70710677, 0, 0, 0.70710677)
 bones/1/scale = Vector3(2.13547, 2.13547, 2.13547)
 bones/2/name = "Root"
 bones/2/parent = 0
@@ -1718,14 +1721,14 @@ bones/12/parent = 11
 bones/12/rest = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.00105941, 0.293419, 0.0127763)
 bones/12/enabled = true
 bones/12/position = Vector3(0.00677339, 0.290049, 0.0165535)
-bones/12/rotation = Quaternion(0, -0.707107, 0, 0.707107)
+bones/12/rotation = Quaternion(0, -0.7071068, 0, 0.7071068)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/name = "LeftHand"
 bones/13/parent = 12
 bones/13/rest = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.00341298, 0.444777, -0.00020921)
 bones/13/enabled = true
 bones/13/position = Vector3(0.00341298, 0.444777, -0.00020921)
-bones/13/rotation = Quaternion(0, 0.707107, 0, 0.707107)
+bones/13/rotation = Quaternion(0, 0.7071068, 0, 0.7071068)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/name = "mixamorig_LeftHandIndex1_011"
 bones/14/parent = 13
@@ -1774,14 +1777,14 @@ bones/20/parent = 19
 bones/20/rest = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.00182218, 0.293419, 0.0127765)
 bones/20/enabled = true
 bones/20/position = Vector3(0.00182218, 0.293419, 0.0127765)
-bones/20/rotation = Quaternion(0, 0.707107, 0, 0.707107)
+bones/20/rotation = Quaternion(0, 0.7071068, 0, 0.7071068)
 bones/20/scale = Vector3(1, 1, 1)
 bones/21/name = "RightHand"
 bones/21/parent = 20
 bones/21/rest = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.00341301, 0.444777, 0.000799803)
 bones/21/enabled = true
 bones/21/position = Vector3(-0.00341301, 0.444777, 0.000799803)
-bones/21/rotation = Quaternion(0, -0.707107, 0, 0.707107)
+bones/21/rotation = Quaternion(0, -0.7071068, 0, 0.7071068)
 bones/21/scale = Vector3(1, 1, 1)
 bones/22/name = "mixamorig_RightHandIndex1_018"
 bones/22/parent = 21
@@ -1830,7 +1833,7 @@ bones/28/parent = 27
 bones/28/rest = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 0.0157453, 0.381931, -0.00113765)
 bones/28/enabled = true
 bones/28/position = Vector3(0.0157453, 0.381931, -0.00113765)
-bones/28/rotation = Quaternion(0, 0.707107, -0.707107, 0)
+bones/28/rotation = Quaternion(0, 0.7071068, -0.7071068, 0)
 bones/28/scale = Vector3(1, 1, 1)
 bones/29/name = "LeftToes"
 bones/29/parent = 28
@@ -1844,7 +1847,7 @@ bones/30/parent = 29
 bones/30/rest = Transform3D(0.0469894, -2.99769e-09, 8.38509e-09, -8.96262e-09, 7.567e-09, 0.0469893, -2.61934e-09, -0.0469893, -1.16415e-10, -0.119104, -0.0918815, -1.09242)
 bones/30/enabled = true
 bones/30/position = Vector3(-0.119104, -0.0918815, -1.09242)
-bones/30/rotation = Quaternion(-0.707107, 8.71439e-08, -4.77274e-08, 0.707107)
+bones/30/rotation = Quaternion(-0.70710677, 8.714387e-08, -4.772739e-08, 0.70710677)
 bones/30/scale = Vector3(0.0469894, 0.0469893, 0.0469893)
 bones/31/name = "RightUpperLeg"
 bones/31/parent = 3
@@ -1865,7 +1868,7 @@ bones/33/parent = 32
 bones/33/rest = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -0.0157452, 0.381931, -0.00201577)
 bones/33/enabled = true
 bones/33/position = Vector3(-0.0157452, 0.381931, -0.00201577)
-bones/33/rotation = Quaternion(0, 0.707107, -0.707107, 0)
+bones/33/rotation = Quaternion(0, 0.7071068, -0.7071068, 0)
 bones/33/scale = Vector3(1, 1, 1)
 bones/34/name = "RightToes"
 bones/34/parent = 33
@@ -1879,46 +1882,101 @@ bones/35/parent = 34
 bones/35/rest = Transform3D(0.0469894, -5.23869e-10, -1.72868e-08, 1.68411e-08, 1.86265e-09, 0.0469893, 4.94765e-10, -0.0469893, 1.5134e-09, 0.119104, -0.0918218, -1.09242)
 bones/35/enabled = true
 bones/35/position = Vector3(0.119104, -0.0918218, -1.09242)
-bones/35/rotation = Quaternion(-0.707107, -1.30437e-07, 1.22992e-07, 0.707107)
+bones/35/rotation = Quaternion(-0.7071068, -1.3043696e-07, 1.2299198e-07, 0.7071068)
 bones/35/scale = Vector3(0.0469894, 0.0469893, 0.0469893)
 
-[node name="Object_40" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_40" type="MeshInstance3D" parent="Karlson" unique_id=1403428785]
 mesh = SubResource("ArrayMesh_x2mif")
 skin = SubResource("Skin_hvdor")
 
-[node name="Object_41" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_41" type="MeshInstance3D" parent="Karlson" unique_id=338317016]
 mesh = SubResource("ArrayMesh_eisnd")
 skin = SubResource("Skin_hvdor")
 
-[node name="Object_42" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_42" type="MeshInstance3D" parent="Karlson" unique_id=1046172926]
 mesh = SubResource("ArrayMesh_63l1k")
 skin = SubResource("Skin_hvdor")
 
-[node name="Object_43" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_43" type="MeshInstance3D" parent="Karlson" unique_id=1177570482]
 mesh = SubResource("ArrayMesh_6dwm2")
 skin = SubResource("Skin_hvdor")
 
-[node name="Object_44" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_44" type="MeshInstance3D" parent="Karlson" unique_id=832459187]
 mesh = SubResource("ArrayMesh_tmx7c")
 skin = SubResource("Skin_hvdor")
 
-[node name="Object_45" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_45" type="MeshInstance3D" parent="Karlson" unique_id=1451007045]
 mesh = SubResource("ArrayMesh_l3pjf")
 skin = SubResource("Skin_hvdor")
 
-[node name="Object_46" type="MeshInstance3D" parent="Karlson"]
+[node name="Object_46" type="MeshInstance3D" parent="Karlson" unique_id=1458059953]
 mesh = SubResource("ArrayMesh_qcw8p")
 skin = SubResource("Skin_hvdor")
 
-[node name="BodyAnimationPlayer" type="AnimationPlayer" parent="Karlson"]
-libraries = {
-&"": SubResource("AnimationLibrary_6ljmh")
-}
-autoplay = "RESET"
+[node name="BodyAnimationPlayer" type="AnimationPlayer" parent="Karlson" unique_id=1662402132]
+libraries/ = SubResource("AnimationLibrary_6ljmh")
+autoplay = &"RESET"
 
-[node name="Slomo Timer" type="Timer" parent="."]
+[node name="Slomo Timer" type="Timer" parent="." unique_id=6300452]
 one_shot = true
 
-[node name="WallJump Timer" type="Timer" parent="."]
+[node name="WallJump Timer" type="Timer" parent="." unique_id=1629615297]
 wait_time = 0.5
 one_shot = true
+
+[node name="Mobile_Controlls" type="CanvasLayer" parent="." unique_id=1622077723]
+
+[node name="Jump_Mobile" type="TouchScreenButton" parent="Mobile_Controlls" unique_id=1192229264]
+position = Vector2(1581, 646)
+scale = Vector2(0.30211478, 0.27823696)
+texture_normal = SubResource("CompressedTexture2D_mxi64")
+action = "U"
+visibility_mode = 1
+
+[node name="Interact_Mobile" type="TouchScreenButton" parent="Mobile_Controlls" unique_id=1695761537]
+position = Vector2(1734, 561)
+scale = Vector2(0.326284, 0.2947658)
+texture_normal = ExtResource("6_nsdob")
+action = "intercat"
+visibility_mode = 1
+
+[node name="Scroll_Mobile" type="TouchScreenButton" parent="Mobile_Controlls" unique_id=1207831038]
+position = Vector2(1588.0001, 857)
+scale = Vector2(0.302, 0.302)
+texture_normal = ExtResource("6_uovkd")
+action = "SD"
+visibility_mode = 1
+
+[node name="Slide_Mobile" type="TouchScreenButton" parent="Mobile_Controlls" unique_id=1876421629]
+position = Vector2(1387.0001, 743)
+scale = Vector2(0.302, 0.302)
+texture_normal = ExtResource("7_jeibo")
+action = "sliding test"
+visibility_mode = 1
+
+[node name="VirtualJoystickDX" type="Control" parent="Mobile_Controlls" unique_id=1183128274]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 128.0
+offset_top = 711.0
+offset_right = 288.0
+offset_bottom = 871.0
+pivot_offset = Vector2(80, 80)
+mouse_filter = 2
+script = ExtResource("5_mxi64")
+haptic_enabled = false
+haptic_joystick_on_press = false
+action_left = &"L"
+action_right = &"R"
+action_up = &"F"
+action_down = &"B"
+region_y = 536.0
+region_w = 495.0
+region_h = 465.0
+"Colors - D-Pad" = null
+"Textures - D-Pad" = null
+Cardinals = null
+Diagonals = null
+metadata/_custom_type_script = "uid://sdnqcd88lbga"
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dtjikqfu0rkjm"]
+
+[ext_resource type="PackedScene" uid="uid://4r8al3ot2h5v" path="res://assets/player.tscn" id="1_jnudb"]
+[ext_resource type="Shader" uid="uid://c2m7cmlyutdm4" path="res://shader/StandardBlockTexture.gdshader" id="2_p5hog"]
+[ext_resource type="PackedScene" uid="uid://ciwhttpbc78gx" path="res://assets/Builds/Lab_Table.tscn" id="3_rl0q3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2eolt"]
+sky_top_color = Color(0.585844, 0.652486, 0.745333, 1)
+sky_horizon_color = Color(0.401476, 0.526665, 0.591889, 1)
+sky_curve = 0.0163228
+ground_bottom_color = Color(0.576354, 0.742479, 0.949967, 1)
+ground_horizon_color = Color(0.13438, 0.225141, 0.376736, 1)
+
+[sub_resource type="Sky" id="Sky_kx4bw"]
+sky_material = SubResource("ProceduralSkyMaterial_2eolt")
+
+[sub_resource type="Environment" id="Environment_blbwm"]
+background_mode = 2
+sky = SubResource("Sky_kx4bw")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybkaa"]
+render_priority = 0
+shader = ExtResource("2_p5hog")
+shader_parameter/LineW = 0.2
+shader_parameter/texSize = 5.0
+
+[node name="Lv3" type="Node3D" unique_id=1227083031]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=131024605]
+environment = SubResource("Environment_blbwm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=233656837]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1699157216 instance=ExtResource("1_jnudb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12632, 1.5193849, -0.889618)
+
+[node name="World" type="CSGCombiner3D" parent="." unique_id=744307963]
+material_override = SubResource("ShaderMaterial_ybkaa")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World" unique_id=625205210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.869812, 0, -2.5530243)
+size = Vector3(10.02771, 1, 11.629364)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World" unique_id=854018037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1669617, 2.61822, -7.655559)
+size = Vector3(3.414978, 4.7052, 1.4267578)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World" unique_id=2043932949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7310143, 2.5803287, -7.655559)
+size = Vector3(4.8245535, 4.6294174, 1.4267578)
+
+[node name="Lab_Table" parent="." unique_id=1463880143 instance=ExtResource("3_rl0q3")]
+transform = Transform3D(0.04097307, 0.4362007, -0.8989161, 0.02533829, 0.8989286, 0.43736172, 0.9988389, -0.040697057, 0.025779292, 1.5500112, 1.0068359, -7.853953)

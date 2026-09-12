@@ -121,6 +121,23 @@ offset_right = 454.70502
 offset_bottom = 149.0
 scale = Vector2(1.5, 1.5)
 
+[node name="Debug_Toggle" type="CheckButton" parent="Conf" unique_id=920722471]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 162.0
+offset_right = 511.70502
+offset_bottom = 189.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Debug_Info" type="Label" parent="Conf" unique_id=1181260170]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 165.0
+offset_right = 402.0
+offset_bottom = 188.0
+scale = Vector2(1.5, 1.5)
+text = "Show Debug Info:"
+
 [node name="Lv_Select" type="Control" parent="." unique_id=433714984]
 visible = false
 layout_mode = 3

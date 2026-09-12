@@ -197,6 +197,7 @@ func _process(_delta):
 		collision_shape.disabled = true
 		
 		
+		
 		if sg_anim_player.assigned_animation == "SG Ready":
 			sg_anim_player.play("SG Chill")
 			AllowInteractions = true

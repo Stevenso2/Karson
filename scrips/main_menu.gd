@@ -22,30 +22,41 @@ extends Node3D
 @onready var sensitivity: Slider = $Conf/sensitivity
 @onready var sensitivity_label: Label = $Conf/Sensitivity_Label
 @onready var mute_button: CheckButton = $Conf/Mute_Music
+@onready var debug_info: CheckButton = $Conf/Debug_Toggle
 
 func _ready() -> void:
 	request_timer.timeout.connect(getServs)
 
 	# Set slider to current global sensitivity
 	sensitivity.value = global.sensitivity
-	# Mute music + keep it saved
+	sensitivity_label.text = str(global.sensitivity)
+
+	# Mute music
 	mute_button.toggled.connect(_on_mute_button_toggled)
 	mute_button.button_pressed = !global.music_enabled
-	
-	# Connect value_changed signal to a function
+
+	# Debug info
+	debug_info.toggled.connect(_on_debug_info_toggled)
+	debug_info.button_pressed = (global.debug_mode == 1)
+
+	# Sensitivity
 	sensitivity.value_changed.connect(_on_sensitivity_changed)
-	sensitivity_label.text = str(global.sensitivity)
-	
-	
+
+
 func _on_sensitivity_changed(value: float) -> void:
 	global.sensitivity = value
 	sensitivity_label.text = str(global.sensitivity)
-	# print("Global sensitivity updated to: ", global.sensitivity)
+
 
 func _on_mute_button_toggled(button_pressed: bool) -> void:
 	global.music_enabled = !button_pressed
-	# print("muted")
-	
+
+
+func _on_debug_info_toggled(button_pressed: bool) -> void:
+	if button_pressed:
+		global.debug_mode = 1
+	else:
+		global.debug_mode = 0
 
 @onready var server_search: Control = $"Server Search"
 @onready var request_timer: Timer = $"RequestTimer"

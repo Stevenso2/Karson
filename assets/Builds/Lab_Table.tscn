@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://ciwhttpbc78gx"]
+
+[ext_resource type="Shader" uid="uid://duevvs3ojkyoh" path="res://shader/Timer.gdshader" id="1_ubjge"]
+[ext_resource type="Shader" uid="uid://cky7qod0l0xpp" path="res://shader/Glow.gdshader" id="2_ubjge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_23hbb"]
+render_priority = 0
+shader = ExtResource("1_ubjge")
+shader_parameter/shape_position = Vector2(0, 0)
+shader_parameter/shape_radius = 0.0
+shader_parameter/shape_color = Vector3(0, 0, 0)
+shader_parameter/background_color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g35n6"]
+render_priority = 0
+shader = ExtResource("1_ubjge")
+shader_parameter/shape_position = Vector2(0, 0)
+shader_parameter/shape_radius = 0.0
+shader_parameter/shape_color = Vector3(0, 0, 0)
+shader_parameter/background_color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h6sgn"]
+render_priority = 0
+shader = ExtResource("2_ubjge")
+shader_parameter/box_size = Vector3(600, 600, 600)
+shader_parameter/Glowness = 0.0
+shader_parameter/bness = 1.0
+shader_parameter/fall_off_scale = 3.0
+shader_parameter/b_offset = 0.0
+shader_parameter/base_color = Color(0.16047262, 0.16047262, 0.16047262, 1)
+shader_parameter/glow_color = Color(1, 0.38, 0.05, 1)
+
+[node name="Lab_Table" type="Node3D" unique_id=1463880143]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1090661569]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1368909749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18502808, 0.46240652, -0.0040749907)
+size = Vector3(0.6321411, 0.05419922, 2.8827515)
+material = SubResource("ShaderMaterial_23hbb")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=193416454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1850586, -0.0068359375, 1.0942047)
+size = Vector3(0.6298828, 0.9863281, 0.6826172)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1357080138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1855169, -0.013671875, -1.1040957)
+size = Vector3(0.6298828, 0.9863281, 0.6826172)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=2094270001]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.4843372, 0.27045304, 1.0980767)
+radius = 0.030761719
+height = 0.084350586
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=1800184202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5679789, 0.27498722, 1.0965252)
+radius = 0.05380902
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=733716625]
+transform = Transform3D(7.552241e-08, -0.9999998, -0.00056097656, 1, 7.54979e-08, 4.3711392e-08, -4.366903e-08, -0.00056097656, 0.9999998, 0.48906517, 0.008078903, 1.0981565)
+radius = 0.030761719
+height = 0.084350586
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=353837979]
+transform = Transform3D(0.9999998, -0.00056097656, 2.4521274e-11, 0, -4.371139e-08, -1, 0.00056097656, 0.9999998, -4.3711385e-08, 0.57270426, 0.009630412, 1.1027374)
+radius = 0.05380902
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=998908616]
+transform = Transform3D(-5.511837e-05, -0.9999998, -0.00056096393, 0.9999998, -5.543306e-05, 0.00056098914, -0.0005610202, -0.0005609328, 0.99999964, 0.50153416, -0.30219018, 1.1046062)
+radius = 0.030761719
+height = 0.084350586
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=494196747]
+transform = Transform3D(0.9999998, -0.00056096393, 5.5193916e-05, 5.550856e-05, 0.00056090177, -0.9999998, 0.0005609328, 0.99999964, 0.00056093285, 0.5851732, -0.30063152, 1.1091862)
+radius = 0.05380902
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1338373914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37954712, 0.26217312, 1.0986949)
+size = Vector3(0.2612915, 0.20532227, 0.6559906)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1103835601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38052034, -0.030977368, 1.0959244)
+size = Vector3(0.2612915, 0.20532227, 0.6559906)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1855162911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3751964, -0.31878147, 1.0970186)
+size = Vector3(0.2612915, 0.20532227, 0.6559906)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1180327800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5035552, 0.3518453, -0.8183001)
+size = Vector3(0.068878174, 0.040527344, 0.049316406)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=437048591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5547034, 0.16505548, -0.8186972)
+size = Vector3(0.033462524, 0.41397095, 0.04901123)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1459758051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.504, -0.021589482, -0.818)
+size = Vector3(0.068878174, 0.040527344, 0.049316406)
+
+[node name="Portable Stove" type="CSGCombiner3D" parent="." unique_id=1168309347]
+use_collision = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Portable Stove" unique_id=412063464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18681929, 0.5295135, -1.1755996)
+size = Vector3(0.36377335, 0.07373047, 0.35352576)
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Portable Stove" unique_id=1819298474]
+transform = Transform3D(-1.9670126e-09, 0.045, 0, -0.045, -1.9670126e-09, 0, 0, 0, 0.045, 0.37171116, 0.5305589, -1.0505509)
+height = 0.16864014
+material = SubResource("ShaderMaterial_23hbb")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Portable Stove" unique_id=2128339380]
+transform = Transform3D(-1.9670123e-09, 0.045, 0, -0.045, -1.9670123e-09, 0, 0, 0, 0.045, 0.37171116, 0.5305589, -1.1283137)
+height = 0.16864014
+material = SubResource("ShaderMaterial_23hbb")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Portable Stove" unique_id=661691715]
+transform = Transform3D(-2.622683e-09, 0.06, 0, -0.06, -2.622683e-09, 0, 0, 0, 0.06, 0.37171116, 0.5305589, -1.3124263)
+height = 0.16864014
+material = SubResource("ShaderMaterial_23hbb")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Portable Stove" unique_id=952058292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18108992, 0.56777364, -1.1784422)
+radius = 0.14697266
+height = 0.0053100586
+sides = 16
+material = SubResource("ShaderMaterial_g35n6")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Portable Stove" unique_id=460829344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37453806, 0.5444494, -1.1286855)
+size = Vector3(0.0020141602, 0.009765625, 0.0019226074)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Portable Stove" unique_id=564610107]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0.37453806, 0.53598297, -1.0371141)
+size = Vector3(0.0020141602, 0.009765625, 0.0019226074)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Portable Stove" unique_id=1850919156]
+transform = Transform3D(1, 0, 0, 0, -0.49242368, 0.87035567, 0, -0.87035567, -0.49242368, 0.37576878, 0.5228746, -1.3312253)
+size = Vector3(0.0020141602, 0.011230469, 0.0026779175)
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="Portable Stove" unique_id=409179038]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.17868377, 0.5656827, -1.177692)
+inner_radius = 0.857
+outer_radius = 1.069
+sides = 40
+ring_sides = 30
+material = SubResource("ShaderMaterial_h6sgn")
+
+[node name="CSGTorus3D2" type="CSGTorus3D" parent="Portable Stove" unique_id=2116025181]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.17868377, 0.5656827, -1.177692)
+inner_radius = 1.832
+outer_radius = 1.61
+sides = 40
+ring_sides = 30
+material = SubResource("ShaderMaterial_h6sgn")
+
+[node name="CSGTorus3D3" type="CSGTorus3D" parent="Portable Stove" unique_id=5651163]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.17868377, 0.5656827, -1.177692)
+inner_radius = 2.4618154
+outer_radius = 2.2428598
+sides = 40
+ring_sides = 30
+material = SubResource("ShaderMaterial_h6sgn")
