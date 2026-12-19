@@ -172,6 +172,16 @@ offset_bottom = 142.0
 scale = Vector2(1.5, 1.5)
 text = "lvl2"
 
+[node name="lv3" type="Button" parent="Lv_Select" unique_id=1779627162]
+visible = false
+layout_mode = 0
+offset_left = 807.0
+offset_top = 86.0
+offset_right = 1001.0
+offset_bottom = 142.0
+scale = Vector2(1.5, 1.5)
+text = "lvl3"
+
 [node name="debug_lv" type="Button" parent="Lv_Select" unique_id=1854429455]
 layout_mode = 0
 offset_left = 1550.0
