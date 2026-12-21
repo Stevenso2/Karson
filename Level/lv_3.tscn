@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bjwo5tevf8j0v" path="res://assets/LDO/Small Table.tscn" id="5_oiese"]
 [ext_resource type="PackedScene" uid="uid://cyu7vqyj32sg5" path="res://assets/LDO/grapple_pull_surface.tscn" id="5_ybkaa"]
 [ext_resource type="PackedScene" uid="uid://yin8d5biltck" path="res://assets/grapple.tscn" id="6_oiese"]
+[ext_resource type="PackedScene" uid="uid://erooj15k8tku" path="res://assets/shotgun.tscn" id="10_8pfb2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2eolt"]
 sky_top_color = Color(0.585844, 0.652486, 0.745333, 1)
@@ -42,7 +43,7 @@ transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=1699157216 instance=ExtResource("1_jnudb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12632, 1.5193849, -0.889618)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12632, 1.6132681, 0.63264656)
 
 [node name="World" type="CSGCombiner3D" parent="." unique_id=744307963]
 material_override = SubResource("ShaderMaterial_ybkaa")
@@ -105,8 +106,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87075853, 10.002719, -30.16
 size = Vector3(10.028099, 19.474197, 1.4267578)
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="World" unique_id=126264594]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.869812, 19.245249, -103.54008)
-size = Vector3(10.02771, 1, 148.14491)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.869812, 19.245249, -104.62338)
+size = Vector3(10.02771, 1, 150.31158)
 
 [node name="CSGBox3D16" type="CSGBox3D" parent="World" unique_id=1908017982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.869812, 30.495087, -49.79207)
@@ -243,3 +244,8 @@ light_specular = 42.98
 shadow_enabled = true
 spot_range = 30.483385
 spot_angle = 34.678448
+
+[node name="Shotgun" parent="." unique_id=554201922 instance=ExtResource("10_8pfb2")]
+transform = Transform3D(-0.042652592, 0.012493004, -0.99901205, 0.5615655, 0.82732, -0.013629988, 0.82633233, -0.5615919, -0.04230299, 0.6334181, 21.031546, -76.49683)
+mass = 0.001
+gravity_scale = 0.0

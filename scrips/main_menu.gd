@@ -25,6 +25,11 @@ extends Node3D
 @onready var mute_button: CheckButton = $Conf/Mute_Music
 @onready var debug_info: CheckButton = $Conf/Debug_Toggle
 
+@onready var server_search: Control = $"Server Search"
+@onready var request_timer: Timer = $"RequestTimer"
+@onready var item_list: ItemList = $"Server Search/ItemList"
+@onready var search_return: Button = $"Server Search/SearchReturn"
+
 func _ready() -> void:
 	request_timer.timeout.connect(getServs)
 
@@ -58,11 +63,6 @@ func _on_debug_info_toggled(button_pressed: bool) -> void:
 		global.debug_mode = 1
 	else:
 		global.debug_mode = 0
-
-@onready var server_search: Control = $"Server Search"
-@onready var request_timer: Timer = $"RequestTimer"
-@onready var item_list: ItemList = $"Server Search/ItemList"
-@onready var search_return: Button = $"Server Search/SearchReturn"
 
 @onready var server_create: Control = $"Server Create"
 @onready var create_return: Button = $"Server Create/CreateReturn"
@@ -236,6 +236,6 @@ func ListServer():
 		request_timer.start(5)
 	for Server:Dictionary in Servers:
 		if not NewGetSRVPackets.has(Server):
-			item_list.remove_item(Servers.find(Server))
-			Servers.remove_at(Servers.find(Server))
+				item_list.remove_item(Servers.find(Server))
+				Servers.remove_at(Servers.find(Server))
 	NewGetSRVPackets.clear()

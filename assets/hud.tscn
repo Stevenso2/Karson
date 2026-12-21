@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://nckxjnheaaat" path="res://assets/pictures/selector.png" id="3_1m68m"]
 [ext_resource type="Texture2D" uid="uid://bp1n7m5rniq8s" path="res://assets/pictures/crosshair.png" id="4_gudfk"]
 [ext_resource type="AudioStream" uid="uid://m67haco2rggg" path="res://assets/[K A R L S O N V I B E].mp3" id="5_1m68m"]
+[ext_resource type="Shader" uid="uid://dhitid8b82xdm" path="res://shader/speed_effect.gdshader" id="6_ghiih"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_18kdl"]
 device = -1
@@ -13,6 +14,14 @@ keycode = 4194309
 
 [sub_resource type="Shortcut" id="Shortcut_cwq6o"]
 events = [SubResource("InputEventKey_18kdl")]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2gy7t"]
+shader = ExtResource("6_ghiih")
+shader_parameter/intensity = 0.0
+shader_parameter/vignette_color = Color(0.005, 0.008, 0.02, 1)
+shader_parameter/vignette_strength = 0.75
+shader_parameter/vignette_size = 0.48
+shader_parameter/vignette_softness = 0.55
 
 [node name="Hud" type="Control" unique_id=821792617]
 layout_mode = 3
@@ -70,6 +79,21 @@ shortcut = SubResource("Shortcut_cwq6o")
 text = "QUIT"
 clip_text = true
 
+[node name="MuteMusic" type="CheckButton" parent="Menu" unique_id=260288994]
+offset_left = 179.0
+offset_top = 990.0
+offset_right = 223.0
+offset_bottom = 1020.5615
+scale = Vector2(1.665, 1.665)
+
+[node name="Label" type="Label" parent="Menu" unique_id=560983017]
+offset_left = 21.0
+offset_top = 998.0
+offset_right = 111.0
+offset_bottom = 1021.0
+scale = Vector2(1.54, 1.54)
+text = "Mute Music:"
+
 [node name="ShotGun" type="RichTextLabel" parent="." unique_id=1963328790]
 layout_mode = 0
 offset_left = 1804.58
@@ -98,5 +122,15 @@ vertical_alignment = 1
 stream = ExtResource("5_1m68m")
 volume_db = -36.0
 autoplay = true
+
+[node name="SpeedOverlay" type="ColorRect" parent="." unique_id=949616513]
+material = SubResource("ShaderMaterial_2gy7t")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

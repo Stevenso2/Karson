@@ -946,7 +946,7 @@ transform = Transform3D(-0.2, 0, 1.74846e-08, 0, 0.2, 0, -1.74846e-08, 0, -0.2, 
 shape = SubResource("CapsuleShape3D_2gy7t")
 
 [node name="Timer" type="Timer" parent="." unique_id=1609767686]
-wait_time = 4.0
+wait_time = 2.0
 one_shot = true
 
 [node name="Enemy" type="Node3D" parent="." unique_id=992531155]

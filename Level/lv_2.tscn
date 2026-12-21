@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://erooj15k8tku" path="res://assets/shotgun.tscn" id="14_nh42w"]
 [ext_resource type="PackedScene" uid="uid://dm131e14e5471" path="res://assets/LDO/shotgun_jump_surface.tscn" id="15_md3et"]
 [ext_resource type="PackedScene" uid="uid://e0ahwt68pno1" path="res://assets/Milk.tscn" id="16_logxr"]
-[ext_resource type="PackedScene" uid="uid://dtjikqfu0rkjm" path="res://Level/lv_3.tscn" id="17_logxr"]
+[ext_resource type="PackedScene" uid="uid://dy4nkntynthgo" path="res://main_menu.tscn" id="17_logxr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aa620"]
 sky_top_color = Color(0.585844, 0.652486, 0.745333, 1)
