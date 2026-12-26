@@ -56,6 +56,8 @@ shader_parameter/Glowness = 4.015
 shader_parameter/bness = 1.0
 shader_parameter/fall_off_scale = 3.0
 shader_parameter/b_offset = 0.0
+shader_parameter/base_color = Color(1, 0.85, 0.05, 1)
+shader_parameter/glow_color = Color(1, 0.38, 0.05, 1)
 
 [node name="Lv1" type="Node3D" unique_id=430287168]
 
@@ -111,8 +113,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0210876, -5.0095506, -17.12
 size = Vector3(19.5748, 5.856201, 16.3494)
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="World Blocks" unique_id=490220028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.439775, -1.50031, -9.45993)
-size = Vector3(18.7063, 1.16577, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028215885, -1.50031, -9.45993)
+size = Vector3(19.529419, 1.16577, 1)
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="World Blocks" unique_id=641694872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.675, 0.00500488, 5.11502, -9.53813)

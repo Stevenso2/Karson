@@ -8,6 +8,7 @@ extends Node3D
 @onready var sp: Button = $MainMenu/SP
 @onready var lv1: Button = $"Lv_Select/lv1"
 @onready var lv2: Button = $"Lv_Select/lv2"
+@onready var lv3: Button = $"Lv_Select/lv3"
 @onready var debug_lv: Button = $"Lv_Select/debug_lv"
 @onready var mp: Button = $MainMenu/MP
 @onready var conf: Button = $MainMenu/Conf
@@ -22,35 +23,46 @@ extends Node3D
 @onready var sensitivity: Slider = $Conf/sensitivity
 @onready var sensitivity_label: Label = $Conf/Sensitivity_Label
 @onready var mute_button: CheckButton = $Conf/Mute_Music
+@onready var debug_info: CheckButton = $Conf/Debug_Toggle
+
+@onready var server_search: Control = $"Server Search"
+@onready var request_timer: Timer = $"RequestTimer"
+@onready var item_list: ItemList = $"Server Search/ItemList"
+@onready var search_return: Button = $"Server Search/SearchReturn"
 
 func _ready() -> void:
 	request_timer.timeout.connect(getServs)
 
 	# Set slider to current global sensitivity
 	sensitivity.value = global.sensitivity
-	# Mute music + keep it saved
+	sensitivity_label.text = str(global.sensitivity)
+
+	# Mute music
 	mute_button.toggled.connect(_on_mute_button_toggled)
 	mute_button.button_pressed = !global.music_enabled
-	
-	# Connect value_changed signal to a function
+
+	# Debug info
+	debug_info.toggled.connect(_on_debug_info_toggled)
+	debug_info.button_pressed = (global.debug_mode == 1)
+
+	# Sensitivity
 	sensitivity.value_changed.connect(_on_sensitivity_changed)
-	sensitivity_label.text = str(global.sensitivity)
-	
-	
+
+
 func _on_sensitivity_changed(value: float) -> void:
 	global.sensitivity = value
 	sensitivity_label.text = str(global.sensitivity)
-	print("Global sensitivity updated to:", global.sensitivity)
+
 
 func _on_mute_button_toggled(button_pressed: bool) -> void:
 	global.music_enabled = !button_pressed
-	# print("muted")
-	
 
-@onready var server_search: Control = $"Server Search"
-@onready var request_timer: Timer = $"RequestTimer"
-@onready var item_list: ItemList = $"Server Search/ItemList"
-@onready var search_return: Button = $"Server Search/SearchReturn"
+
+func _on_debug_info_toggled(button_pressed: bool) -> void:
+	if button_pressed:
+		global.debug_mode = 1
+	else:
+		global.debug_mode = 0
 
 @onready var server_create: Control = $"Server Create"
 @onready var create_return: Button = $"Server Create/CreateReturn"
@@ -84,6 +96,10 @@ func _process(_delta: float) -> void:
 	if lv2.button_pressed and global.latestLevel >= 2:
 		global.ingame = true 
 		get_tree().change_scene_to_file("res://Level/lv_2.tscn")
+		
+	if lv3.button_pressed and global.latestLevel >= 3:
+		global.ingame = true
+		get_tree().change_scene_to_file("res://Level/lv_3.tscn")
 	
 	if debug_lv.button_pressed:
 		global.ingame = true
@@ -189,7 +205,7 @@ func getServs():
 	print("getting Servers")
 	var request = JSON.stringify("GET_SRV")
 	global.MPSend.emit(request, global.LAN, global.SCANPORT)
-	global.MPRecive.emit(PacketParse, true)
+	global.MRecive.emit(PacketParse, true)
 	
 func PacketParse(MSG: String, ip: String, _port: int):
 	if MSG.begins_with("ServerIdent: "):
@@ -220,6 +236,6 @@ func ListServer():
 		request_timer.start(5)
 	for Server:Dictionary in Servers:
 		if not NewGetSRVPackets.has(Server):
-			item_list.remove_item(Servers.find(Server))
-			Servers.remove_at(Servers.find(Server))
+				item_list.remove_item(Servers.find(Server))
+				Servers.remove_at(Servers.find(Server))
 	NewGetSRVPackets.clear()
