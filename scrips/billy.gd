@@ -20,7 +20,7 @@ func _ready():
 	var players = get_tree().get_nodes_in_group("Player")
 
 	if players.size() > 0:
-		player = players[0] # Assume there is only one player for now
+		player = players[0] # Assume there is only one player for now, till the multiplayer works properlly
 	else:
 		print("No player found in the group")
 

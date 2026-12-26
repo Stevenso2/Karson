@@ -200,8 +200,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.5318, 3.56284, 344.068)
 size = Vector3(1, 13.4157, 31.7745)
 
 [node name="CSGBox3D27" type="CSGBox3D" parent="normal" unique_id=1352561796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.5088, 2.24297, 359.233)
-size = Vector3(31.327, 11.6456, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.5088, 2.1519012, 359.233)
+size = Vector3(31.327, 11.463463, 1)
 
 [node name="CSGBox3D28" type="CSGBox3D" parent="normal" unique_id=1105547761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.0959, 2.06312, 365.793)
@@ -214,39 +214,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.5307, 18.6651, 378.644)
 transform = Transform3D(0.821149, 0, 0.570714, 0, 1, 0, -0.570714, 0, 0.821149, 69.885, -28.6305, 315.772)
 size = Vector3(26.024, 1.40515, 0.561523)
 
-[node name="glass woaaaaaaaaaaaaaaaaaaaaaaaaaaa" type="CSGCombiner3D" parent="." unique_id=129773928]
+[node name="Glass" type="CSGCombiner3D" parent="." unique_id=129773928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0983148, 0.933772, 0.00502861)
 material_override = SubResource("ShaderMaterial_vclid")
 use_collision = true
 
-[node name="CSGBox3D" type="CSGBox3D" parent="glass woaaaaaaaaaaaaaaaaaaaaaaaaaaa" unique_id=1468902577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.519, 9.45084, 172.308)
-size = Vector3(539.345, 1, 364.545)
+[node name="CSGBox3D" type="CSGBox3D" parent="Glass" unique_id=1468902577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.74999, 9.45084, 172.308)
+size = Vector3(91.806946, 1, 364.545)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="glass woaaaaaaaaaaaaaaaaaaaaaaaaaaa" unique_id=1561400198]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Glass" unique_id=1561400198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.6589, 20.3977, 353.979)
 size = Vector3(18.848, 20.8305, 1)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="glass woaaaaaaaaaaaaaaaaaaaaaaaaaaa" unique_id=2059685884]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Glass" unique_id=2059685884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.6589, 29.3857, 371.863)
 size = Vector3(18.848, 2.85435, 34.5015)
 
-[node name="glowie wowiiiiiie" type="CSGCombiner3D" parent="." unique_id=1604157981]
+[node name="Glow Stripes" type="CSGCombiner3D" parent="." unique_id=1604157981]
 material_override = SubResource("ShaderMaterial_kdvjh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="glowie wowiiiiiie" unique_id=1708874856]
+[node name="CSGBox3D" type="CSGBox3D" parent="Glow Stripes" unique_id=1708874856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1217, 2.50996, 153.953)
 size = Vector3(1, 1, 132.247)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="glowie wowiiiiiie" unique_id=1823638190]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Glow Stripes" unique_id=1823638190]
 transform = Transform3D(0.821149, 0, 0.570714, 0, 1, 0, -0.570714, 0, 0.821149, 24.2025, 2.50996, 272.347)
 size = Vector3(1, 1, 128.062)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="glowie wowiiiiiie" unique_id=1852347986]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Glow Stripes" unique_id=1852347986]
 transform = Transform3D(0.821149, 0, 0.570714, 0, 1, 0, -0.570714, 0, 0.821149, 44.9536, 2.50996, 260.671)
 size = Vector3(1, 1, 118.897)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="glowie wowiiiiiie" unique_id=304726860]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Glow Stripes" unique_id=304726860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2479, 2.50996, 149.991)
 size = Vector3(1, 1, 124.324)
 
@@ -390,10 +390,10 @@ transform = Transform3D(-20.5287, 1.2399e-07, 0.570714, -3.7749e-06, -1, 0, 14.2
 transform = Transform3D(-20.5287, 1.2399e-07, 0.570714, -3.7749e-06, -1, 0, 14.2678, -8.61754e-08, 0.821149, 15.6385, 8.33479, 243.445)
 
 [node name="GrapplePullSurface31" parent="." unique_id=518730581 instance=ExtResource("13_mh20r")]
-transform = Transform3D(-20.5287, 1.2399e-07, 0.570714, -3.7749e-06, -1, 0, 14.2678, -8.61754e-08, 0.821149, 41.4627, 8.33479, 272.98)
+transform = Transform3D(-10.945924, 1.2399005e-07, 0.57071304, -2.012774e-06, -1, -1.6910685e-13, 7.607605, -8.617542e-08, 0.8211496, 41.4627, 8.33479, 272.98)
 
 [node name="GrapplePullSurface32" parent="." unique_id=1995434794 instance=ExtResource("13_mh20r")]
-transform = Transform3D(-20.5287, 1.2399e-07, 0.570714, -3.7749e-06, -1, 0, 14.2678, -8.61754e-08, 0.821149, 41.4627, 8.33479, 274.58)
+transform = Transform3D(-10.921289, 1.2399005e-07, 0.57071304, -2.008244e-06, -1, -1.6910685e-13, 7.5904837, -8.617542e-08, 0.8211496, 41.4627, 8.33479, 274.58)
 
 [node name="Table2" parent="." unique_id=318960267 instance=ExtResource("3_5vx33")]
 transform = Transform3D(0.876307, 0, 0.481754, 0, 1, 0, -0.481754, 0, 0.876307, 68.4686, -2.21473, 326.841)
